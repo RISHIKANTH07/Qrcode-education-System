@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.title }} - QR Education</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f4f7fc;
+            padding: 1rem;
+        }
+        .product-detail {
+            max-width: 800px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .product-detail-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+        }
+        .product-detail-info {
+            padding: 2rem;
+        }
+        .product-detail-info h1 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        .product-detail-content {
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+        .footer {
+            background: #ecf0f1;
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        @media (max-width: 600px) {
+            .product-detail-info { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="product-detail">
+        <img class="product-detail-image" src="{{ url_for('uploaded_file', filename=product.image_filename) }}" alt="{{ product.title }}">
+        <div class="product-detail-info">
+            <h1>{{ product.title }}</h1>
+            <div class="product-detail-content">{{ product.content|safe }}</div>
+        </div>
+        <div class="footer">
+            📱 Scan this QR code again to revisit | Powered by QR Education System
+        </div>
+    </div>
+</body>
+</html>
